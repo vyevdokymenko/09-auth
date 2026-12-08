@@ -85,6 +85,11 @@ function EditProfilePage() {
                   Cancel
                 </button>
               </div>
+              {error && (
+                <p className={css.error} role="alert">
+                  {error}
+                </p>
+              )}
             </form>
           </div>
         </main>
