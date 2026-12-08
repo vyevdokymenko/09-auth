@@ -1,6 +1,6 @@
-import css from "@/app/notes/filter/@sidebar/SidebarNotes.module.css";
-import { noteTags } from "@/types/note";
-import Link from "next/link";
+import css from './SidebarNotes.module.css';
+import { noteTags } from '@/types/note';
+import Link from 'next/link';
 
 function SidebarNotes() {
   return (
@@ -11,7 +11,7 @@ function SidebarNotes() {
           All notes
         </Link>
       </li>
-      {noteTags.map((tag) => (
+      {noteTags.map(tag => (
         <li className={css.menuItem} key={tag}>
           <Link href={`/notes/filter/${tag}`} className={css.menuLink}>
             {tag}

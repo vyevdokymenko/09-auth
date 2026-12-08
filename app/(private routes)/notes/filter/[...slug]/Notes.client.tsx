@@ -1,24 +1,24 @@
-"use client";
+'use client';
 
-import { ChangeEvent, useState } from "react";
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useDebouncedCallback } from "use-debounce";
-import css from "@/app/notes/filter/[...slug]/NotesPage.module.css";
-import SearchBox from "@/components/SearchBox/SearchBox";
-import Pagination from "@/components/Pagination/Pagination";
-import { fetchNotes } from "@/lib/api";
-import Loader from "@/components/Loader/Loader";
-import NoteList from "@/components/NoteList/NoteList";
-import Link from "next/link";
+import { ChangeEvent, useState } from 'react';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useDebouncedCallback } from 'use-debounce';
+import css from './NotesPage.module.css';
+import SearchBox from '@/components/SearchBox/SearchBox';
+import Pagination from '@/components/Pagination/Pagination';
+import { fetchNotes } from '@/lib/api/clientApi';
+import Loader from '@/components/Loader/Loader';
+import NoteList from '@/components/NoteList/NoteList';
+import Link from 'next/link';
 
-const QUERY_KEY = "notes";
+const QUERY_KEY = 'notes';
 
 interface NotesClientProps {
   tag?: string;
 }
 
 function NotesClient({ tag }: NotesClientProps) {
-  const [searchText, setSearchText] = useState<string>("");
+  const [searchText, setSearchText] = useState<string>('');
   const [page, setPage] = useState<number>(1);
 
   const { data, isSuccess, isFetching } = useQuery({
@@ -29,13 +29,10 @@ function NotesClient({ tag }: NotesClientProps) {
     throwOnError: true,
   });
 
-  const updateSearchText = useDebouncedCallback(
-    (e: ChangeEvent<HTMLInputElement>) => {
-      setSearchText(e.target.value);
-      setPage(1);
-    },
-    300,
-  );
+  const updateSearchText = useDebouncedCallback((e: ChangeEvent<HTMLInputElement>) => {
+    setSearchText(e.target.value);
+    setPage(1);
+  }, 300);
 
   return (
     <div className={css.app}>
@@ -44,9 +41,7 @@ function NotesClient({ tag }: NotesClientProps) {
         {isSuccess && data.totalPages > 1 && (
           <Pagination
             pageCount={data.totalPages}
-            onPageChange={({ selected }: { selected: number }) =>
-              setPage(selected + 1)
-            }
+            onPageChange={({ selected }: { selected: number }) => setPage(selected + 1)}
             forcePage={page - 1}
           />
         )}

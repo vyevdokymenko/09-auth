@@ -1,7 +1,7 @@
-import { fetchNoteById } from "@/lib/api";
+import { fetchNoteById } from "@/lib/api/clientApi";
 import { Suspense } from "react";
 import Loader from "@/components/Loader/Loader";
-import NotePreviewClient from "@/app/@modal/(.)notes/[id]/NotePreview.client";
+import NotePreviewClient from "./NotePreview.client";
 import {
   dehydrate,
   HydrationBoundary,

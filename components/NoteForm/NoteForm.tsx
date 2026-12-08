@@ -5,7 +5,7 @@ import { useId } from 'react';
 import { NoteTag, noteTags } from '@/types/note';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import Loader from '@/components/Loader/Loader';
-import { createNote } from '@/lib/api';
+import { createNote } from '@/lib/api/clientApi';
 import { useRouter } from 'next/navigation';
 import { useDraftStore } from '@/lib/store/noteStore';
 

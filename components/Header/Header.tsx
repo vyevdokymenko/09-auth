@@ -1,5 +1,6 @@
-import css from "@/components/Header/Header.module.css";
-import Link from "next/link";
+import css from '@/components/Header/Header.module.css';
+import Link from 'next/link';
+import AuthNavigation from '@/components/AuthNavigation/AuthNavigation';
 
 function Header() {
   return (
@@ -14,11 +15,12 @@ function Header() {
               Home
             </Link>
           </li>
-          <li>
+          <li className={css.navigationItem}>
             <Link href="/notes/filter/all" className={css.navigationLink}>
               Notes
             </Link>
           </li>
+          <AuthNavigation />
         </ul>
       </nav>
     </header>

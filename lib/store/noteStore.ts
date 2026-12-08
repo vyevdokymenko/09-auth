@@ -1,4 +1,4 @@
-import { NewNote } from "@/types/note";
+import { NewNote, noteTags } from '@/types/note';
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -11,7 +11,7 @@ interface NoteDraftStore {
 const initialDraft: NewNote = {
   title: "",
   content: "",
-  tag: "Todo",
+  tag: noteTags[0],
 };
 
 export const useDraftStore = create<NoteDraftStore>()(

@@ -3,8 +3,8 @@ import {
   HydrationBoundary,
   QueryClient,
 } from "@tanstack/react-query";
-import { fetchNoteById } from "@/lib/api";
-import NoteDetailsClient from "@/app/notes/[id]/NoteDetails.client";
+import { fetchNoteById } from "@/lib/api/serverApi";
+import NoteDetailsClient from "./NoteDetails.client";
 import type { Metadata } from "next";
 
 interface NoteDetailsProps {
@@ -19,7 +19,7 @@ export async function generateMetadata({
   const title = `${note.title} | NoteHub`;
   const suffix = " | NoteHub";
   const description = `${note.content.slice(0, 160 - suffix.length)}${suffix}`;
-  const selfHost = process.env.SELF_HOST ?? "http://localhost:3000";
+  const selfHost = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3000';
 
   return {
     title: title,
