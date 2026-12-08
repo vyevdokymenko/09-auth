@@ -1,3 +1,5 @@
+import type { AxiosResponse } from 'axios';
+
 import { api } from '@/lib/api/api';
 import { cookies } from 'next/headers';
 import type { Note } from '@/types/note';
@@ -18,11 +20,6 @@ interface SearchNotesResponse {
 
 interface SessionResponse {
   success: boolean;
-}
-
-interface SessionCheckResult {
-  isAuthenticated: boolean;
-  setCookieHeaders: string[];
 }
 
 async function getCookieHeader(cookieHeader?: string) {
@@ -66,20 +63,11 @@ export const getMe = async (cookieHeader?: string): Promise<User> => {
   return data;
 };
 
-export const checkSession = async (cookieHeader?: string): Promise<SessionCheckResult> => {
+export const checkSession = async (
+  cookieHeader?: string
+): Promise<AxiosResponse<SessionResponse>> => {
   const Cookie = await getCookieHeader(cookieHeader);
-  const { data, headers } = await api.get<SessionResponse>('/auth/session', {
+  return api.get<SessionResponse>('/auth/session', {
     headers: { Cookie },
   });
-  const responseCookies = headers['set-cookie'];
-  const setCookieHeaders = Array.isArray(responseCookies)
-    ? responseCookies
-    : responseCookies
-      ? [responseCookies]
-      : [];
-
-  return {
-    isAuthenticated: data.success,
-    setCookieHeaders,
-  };
 };
