@@ -40,7 +40,7 @@ function EditProfilePage() {
 
   const handleCancel = () => {
     router.push('/profile');
-  }
+  };
 
   return (
     <>

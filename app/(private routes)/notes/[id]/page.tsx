@@ -1,23 +1,17 @@
-import {
-  dehydrate,
-  HydrationBoundary,
-  QueryClient,
-} from "@tanstack/react-query";
-import { fetchNoteById } from "@/lib/api/serverApi";
-import NoteDetailsClient from "./NoteDetails.client";
-import type { Metadata } from "next";
+import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query';
+import { fetchNoteById } from '@/lib/api/serverApi';
+import NoteDetailsClient from './NoteDetails.client';
+import type { Metadata } from 'next';
 
 interface NoteDetailsProps {
   params: Promise<{ id: string }>;
 }
 
-export async function generateMetadata({
-  params,
-}: NoteDetailsProps): Promise<Metadata> {
+export async function generateMetadata({ params }: NoteDetailsProps): Promise<Metadata> {
   const { id } = await params;
   const note = await fetchNoteById(id);
   const title = `${note.title} | NoteHub`;
-  const suffix = " | NoteHub";
+  const suffix = ' | NoteHub';
   const description = `${note.content.slice(0, 160 - suffix.length)}${suffix}`;
   const selfHost = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3000';
 
@@ -29,11 +23,11 @@ export async function generateMetadata({
       description: description,
       url: `${selfHost}/notes/${id}`,
       images: {
-        url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
-        secureUrl: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+        url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
+        secureUrl: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
         width: 860,
         height: 573,
-        alt: "NoteHub logo",
+        alt: 'NoteHub logo',
       },
     },
   };
@@ -45,7 +39,7 @@ async function NoteDetails({ params }: NoteDetailsProps) {
   const queryClient = new QueryClient();
 
   await queryClient.prefetchQuery({
-    queryKey: ["note", id],
+    queryKey: ['note', id],
     queryFn: () => fetchNoteById(id),
   });
 

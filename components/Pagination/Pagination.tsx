@@ -1,12 +1,12 @@
-import ReactPaginate from "react-paginate";
-import type { ReactPaginateProps } from "react-paginate";
-import css from "./Pagination.module.css";
+import ReactPaginate from 'react-paginate';
+import type { ReactPaginateProps } from 'react-paginate';
+import css from './Pagination.module.css';
 
 interface PaginationProps {
   pageCount: number;
   pageRangeDisplayed?: number;
   marginPagesDisplayed?: number;
-  onPageChange: NonNullable<ReactPaginateProps["onPageChange"]>;
+  onPageChange: NonNullable<ReactPaginateProps['onPageChange']>;
   forcePage: number;
   containerClassName?: string;
   activeClassName?: string;
@@ -22,8 +22,8 @@ function Pagination({
   forcePage,
   containerClassName = css.pagination,
   activeClassName = css.active,
-  nextLabel = "→",
-  previousLabel = "←",
+  nextLabel = '→',
+  previousLabel = '←',
 }: PaginationProps) {
   return (
     <ReactPaginate

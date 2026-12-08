@@ -1,9 +1,9 @@
-import css from "@/components/Footer/Footer.module.css";
-import { cacheLife } from "next/cache";
+import css from '@/components/Footer/Footer.module.css';
+import { cacheLife } from 'next/cache';
 
 async function getYear() {
-  "use cache";
-  cacheLife("max");
+  'use cache';
+  cacheLife('max');
   return new Date().getFullYear();
 }
 

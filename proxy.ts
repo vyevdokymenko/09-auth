@@ -13,7 +13,7 @@ function getRouteResponse(
   request: NextRequest,
   isPublicRoute: boolean,
   isPrivateRoute: boolean,
-  isAuthenticated: boolean,
+  isAuthenticated: boolean
 ) {
   if (isAuthenticated && isPublicRoute) {
     return NextResponse.redirect(new URL('/profile', request.url));

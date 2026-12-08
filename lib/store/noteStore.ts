@@ -1,6 +1,6 @@
 import { NewNote, noteTags } from '@/types/note';
-import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 
 interface NoteDraftStore {
   draft: NewNote;
@@ -9,21 +9,21 @@ interface NoteDraftStore {
 }
 
 const initialDraft: NewNote = {
-  title: "",
-  content: "",
+  title: '',
+  content: '',
   tag: noteTags[0],
 };
 
 export const useDraftStore = create<NoteDraftStore>()(
   persist(
-    (set) => ({
+    set => ({
       draft: initialDraft,
-      setDraft: (note) => set({ draft: note }),
+      setDraft: note => set({ draft: note }),
       clearDraft: () => set({ draft: initialDraft }),
     }),
     {
-      name: "draft-store",
-      partialize: (state) => ({ draft: state.draft }),
-    },
-  ),
+      name: 'draft-store',
+      partialize: state => ({ draft: state.draft }),
+    }
+  )
 );

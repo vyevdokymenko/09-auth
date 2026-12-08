@@ -36,7 +36,7 @@ async function getCookieHeader(cookieHeader?: string) {
 
 export const fetchNotes = async (
   request: SearchNotesRequest,
-  cookieHeader?: string,
+  cookieHeader?: string
 ): Promise<SearchNotesResponse> => {
   const search = request.searchText?.trim().length === 0 ? null : request.searchText?.trim();
   const Cookie = await getCookieHeader(cookieHeader);

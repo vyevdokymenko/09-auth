@@ -1,12 +1,8 @@
-import { fetchNoteById } from "@/lib/api/serverApi";
-import { Suspense } from "react";
-import Loader from "@/components/Loader/Loader";
-import NotePreviewClient from "./NotePreview.client";
-import {
-  dehydrate,
-  HydrationBoundary,
-  QueryClient,
-} from "@tanstack/react-query";
+import { fetchNoteById } from '@/lib/api/serverApi';
+import { Suspense } from 'react';
+import Loader from '@/components/Loader/Loader';
+import NotePreviewClient from './NotePreview.client';
+import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query';
 
 interface NotePreviewProps {
   params: Promise<{ id: string }>;
@@ -18,7 +14,7 @@ async function NotePreviewContent({ params }: NotePreviewProps) {
   const queryClient = new QueryClient();
 
   await queryClient.prefetchQuery({
-    queryKey: ["note", id],
+    queryKey: ['note', id],
     queryFn: () => fetchNoteById(id),
   });
 
