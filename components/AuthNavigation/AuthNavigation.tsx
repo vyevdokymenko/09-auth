@@ -4,9 +4,10 @@ import css from './AuthNavigation.module.css';
 import Link from 'next/link';
 import { useAuthStore } from '@/lib/store/authStore';
 import { logout } from '@/lib/api/clientApi';
-import { router } from 'next/client';
+import { useRouter } from 'next/navigation';
 
 function AuthNavigation() {
+  const router = useRouter();
   const isAuthenticated = useAuthStore(state => state.isAuthenticated);
   const user = useAuthStore(state => state.user);
   const clearIsAuthenticated = useAuthStore(state => state.clearIsAuthenticated);
@@ -25,11 +26,13 @@ function AuthNavigation() {
 
   return (
     <>
-      <li className={css.navigationItem}>
-        <Link href="/profile" prefetch={false} className={css.navigationLink}>
-          Profile
-        </Link>
-      </li>
+      {isAuthenticated && (
+        <li className={css.navigationItem}>
+          <Link href="/profile" prefetch={false} className={css.navigationLink}>
+            Profile
+          </Link>
+        </li>
+      )}
 
       {isAuthenticated && user && (
         <li className={css.navigationItem}>
