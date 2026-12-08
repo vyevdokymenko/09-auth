@@ -82,7 +82,7 @@ export const logout = async (): Promise<void> => {
 };
 
 export const updateMe = async (payload: { email: string; username: string }): Promise<User> => {
-  const { data } = await api.patch('users/me', payload, {
+  const { data } = await api.patch('/users/me', payload, {
     headers: {
       'Content-Type': 'application/json',
     },
