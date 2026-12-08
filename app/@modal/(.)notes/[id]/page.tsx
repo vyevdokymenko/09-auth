@@ -1,4 +1,4 @@
-import { fetchNoteById } from "@/lib/api/clientApi";
+import { fetchNoteById } from "@/lib/api/serverApi";
 import { Suspense } from "react";
 import Loader from "@/components/Loader/Loader";
 import NotePreviewClient from "./NotePreview.client";
