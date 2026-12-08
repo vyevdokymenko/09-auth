@@ -14,15 +14,17 @@ function AuthProvider({ children }: AuthProviderProps) {
 
   useEffect(() => {
     async function fetchUser() {
-      const isAuthenticated = await checkSession();
+      try {
+        const isAuthenticated = await checkSession();
 
-      if (isAuthenticated) {
+        if (!isAuthenticated) {
+          clearIsAuthenticated();
+          return;
+        }
+
         const user = await getMe();
-
-        console.log({ user });
-
         setUser(user);
-      } else {
+      } catch {
         clearIsAuthenticated();
       }
     }
