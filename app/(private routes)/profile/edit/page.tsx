@@ -38,6 +38,10 @@ function EditProfilePage() {
     }
   };
 
+  const handleCancel = () => {
+    router.push('/profile');
+  }
+
   return (
     <>
       {user && (
@@ -72,7 +76,12 @@ function EditProfilePage() {
                 <button type="submit" className={css.saveButton} disabled={isLoading}>
                   {isLoading ? 'Saving...' : 'Save'}
                 </button>
-                <button type="button" className={css.cancelButton}>
+                <button
+                  type="button"
+                  className={css.cancelButton}
+                  disabled={isLoading}
+                  onClick={handleCancel}
+                >
                   Cancel
                 </button>
               </div>
