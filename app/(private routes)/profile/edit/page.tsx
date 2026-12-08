@@ -19,13 +19,12 @@ function EditProfilePage() {
   const handleSubmit = async (formData: FormData) => {
     if (user) {
       const username = formData.get('username') as string;
-      const email = user.email;
 
       setError('');
       setIsLoading(true);
 
       try {
-        const user = await updateMe({ email, username });
+        const user = await updateMe({ username });
 
         setUser(user);
 
