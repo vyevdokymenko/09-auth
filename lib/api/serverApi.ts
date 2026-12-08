@@ -20,6 +20,11 @@ interface SessionResponse {
   success: boolean;
 }
 
+interface SessionCheckResult {
+  isAuthenticated: boolean;
+  setCookieHeaders: string[];
+}
+
 async function getCookieHeader(cookieHeader?: string) {
   if (cookieHeader !== undefined) {
     return cookieHeader;
@@ -61,8 +66,20 @@ export const getMe = async (cookieHeader?: string): Promise<User> => {
   return data;
 };
 
-export const checkSession = async (cookieHeader?: string): Promise<boolean> => {
+export const checkSession = async (cookieHeader?: string): Promise<SessionCheckResult> => {
   const Cookie = await getCookieHeader(cookieHeader);
-  const { data } = await api.get<SessionResponse>('/auth/session', { headers: { Cookie } });
-  return data.success;
+  const { data, headers } = await api.get<SessionResponse>('/auth/session', {
+    headers: { Cookie },
+  });
+  const responseCookies = headers['set-cookie'];
+  const setCookieHeaders = Array.isArray(responseCookies)
+    ? responseCookies
+    : responseCookies
+      ? [responseCookies]
+      : [];
+
+  return {
+    isAuthenticated: data.success,
+    setCookieHeaders,
+  };
 };
