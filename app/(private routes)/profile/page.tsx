@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Suspense } from 'react';
 
+import Loader from '@/components/Loader/Loader';
 import css from './ProfilePage.module.css';
 import { getMe } from '@/lib/api/serverApi';
 
@@ -27,7 +29,7 @@ export const metadata: Metadata = {
   },
 };
 
-async function ProfilePage() {
+async function ProfileContent() {
   const user = await getMe();
 
   return (
@@ -54,6 +56,14 @@ async function ProfilePage() {
         </div>
       </div>
     </main>
+  );
+}
+
+function ProfilePage() {
+  return (
+    <Suspense fallback={<Loader />}>
+      <ProfileContent />
+    </Suspense>
   );
 }
 
